@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级密码生成器</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🔐 高级密码生成器</h1>
+            <p class="subtitle">安全、智能、美观的密码生成工具</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 密码长度控制 -->
+            <section class="control-section">
+                <h2 class="section-title">密码长度</h2>
+                <div class="length-control">
+                    <div class="slider-container">
+                        <input type="range" id="lengthSlider" min="4" max="128" value="12" class="slider">
+                        <div class="slider-labels">
+                            <span>4</span>
+                            <span>128</span>
+                        </div>
+                    </div>
+                    <div class="length-input-container">
+                        <input type="number" id="lengthInput" min="4" max="128" value="12" class="length-input">
+                        <span class="length-unit">字符</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 密码开头类型选择 -->
+            <section class="control-section">
+                <h2 class="section-title">密码开头类型</h2>
+                <div class="start-type-options">
+                    <label class="option-item">
+                        <input type="radio" name="startType" value="any" checked>
+                        <span class="option-text">任意字符</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="startType" value="letter">
+                        <span class="option-text">字母开头</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="startType" value="number">
+                        <span class="option-text">数字开头</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="startType" value="special">
+                        <span class="option-text">特殊字符开头</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- 特殊字符控制 -->
+            <section class="control-section">
+                <h2 class="section-title">特殊字符设置</h2>
+                <div class="special-chars-control">
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="excludeSpecialChars">
+                        <span class="checkbox-text">排除特殊字符</span>
+                    </label>
+                    <div class="custom-special-chars" id="customSpecialChars" style="display: none;">
+                        <h3>自定义特殊字符</h3>
+                        <div class="special-chars-grid" id="specialCharsGrid">
+                            <!-- 动态生成特殊字符选项 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 生成按钮 -->
+            <div class="generate-section">
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-icon">🎲</span>
+                    <span class="btn-text">生成密码</span>
+                </button>
+            </div>
+
+            <!-- 密码显示区域 -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <h2 class="section-title">生成的密码</h2>
+                <div class="password-display">
+                    <div class="password-container">
+                        <input type="text" id="generatedPassword" readonly class="password-input">
+                        <button id="copyBtn" class="copy-btn" title="复制密码">
+                            <span class="copy-icon">📋</span>
+                        </button>
+                    </div>
+                    <div class="password-info">
+                        <div class="security-level" id="securityLevel">
+                            <span class="security-label">安全等级:</span>
+                            <span class="security-value" id="securityValue">-</span>
+                        </div>
+                        <div class="crack-time" id="crackTime">
+                            <span class="time-label">破解时间:</span>
+                            <span class="time-value" id="timeValue">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 高级密码生成器 - 安全第一</p>
+        </footer>
+    </div>
+
+    <!-- 通知提示 -->
+    <div id="notification" class="notification"></div>
+
+    <!-- JavaScript 模块 -->
+    <script src="js/utils.js"></script>
+    <script src="js/password-generator.js"></script>
+    <script src="js/security-calculator.js"></script>
+    <script src="js/ui-controller.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

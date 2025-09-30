@@ -1,0 +1,434 @@
+/* 响应式样式文件 */
+
+/* 移动设备优先设计 */
+
+/* 超小屏幕 (手机竖屏) */
+@media (max-width: 480px) {
+    .container {
+        padding: var(--spacing-md);
+    }
+    
+    .title {
+        font-size: var(--font-size-3xl);
+    }
+    
+    .subtitle {
+        font-size: var(--font-size-base);
+    }
+    
+    .control-section {
+        padding: var(--spacing-lg);
+    }
+    
+    .section-title {
+        font-size: var(--font-size-lg);
+    }
+    
+    .start-type-options {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+    
+    .option-item {
+        padding: var(--spacing-sm);
+    }
+    
+    .length-input-container {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .password-container {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .password-input {
+        font-size: var(--font-size-base);
+        padding: var(--spacing-md);
+    }
+    
+    .copy-btn {
+        width: 100%;
+        padding: var(--spacing-md);
+    }
+    
+    .password-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .generate-btn {
+        width: 100%;
+        padding: var(--spacing-md) var(--spacing-lg);
+        font-size: var(--font-size-base);
+    }
+    
+    .special-chars-grid {
+        grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    }
+    
+    .modal-content {
+        padding: var(--spacing-lg);
+        margin: var(--spacing-md);
+    }
+}
+
+/* 小屏幕 (手机横屏/小平板) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .container {
+        padding: var(--spacing-lg);
+    }
+    
+    .title {
+        font-size: var(--font-size-4xl);
+    }
+    
+    .start-type-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .password-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .special-chars-grid {
+        grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+    }
+}
+
+/* 中等屏幕 (平板) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        padding: var(--spacing-xl);
+    }
+    
+    .start-type-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .password-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .special-chars-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    }
+}
+
+/* 大屏幕 (桌面) */
+@media (min-width: 1025px) {
+    .container {
+        padding: var(--spacing-2xl);
+    }
+    
+    .start-type-options {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .password-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .special-chars-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    }
+}
+
+/* 超大屏幕 (大桌面) */
+@media (min-width: 1440px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .control-section {
+        padding: var(--spacing-2xl);
+    }
+    
+    .section-title {
+        font-size: var(--font-size-2xl);
+    }
+}
+
+/* 横屏模式优化 */
+@media (orientation: landscape) and (max-height: 600px) {
+    .header {
+        margin-bottom: var(--spacing-lg);
+        padding: var(--spacing-lg) 0;
+    }
+    
+    .title {
+        font-size: var(--font-size-2xl);
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .subtitle {
+        font-size: var(--font-size-sm);
+    }
+    
+    .main-content {
+        gap: var(--spacing-lg);
+    }
+    
+    .control-section {
+        padding: var(--spacing-lg);
+    }
+}
+
+/* 高分辨率屏幕 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .slider::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .slider::-moz-range-thumb {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    .option-item,
+    .checkbox-item,
+    .special-char-item {
+        min-height: 44px;
+        padding: var(--spacing-md);
+    }
+    
+    .generate-btn,
+    .copy-btn {
+        min-height: 44px;
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+    
+    .slider {
+        height: 12px;
+    }
+    
+    .slider::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .slider::-moz-range-thumb {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --white: #1a1a1a;
+        --gray-50: #2d2d2d;
+        --gray-100: #3a3a3a;
+        --gray-200: #4a4a4a;
+        --gray-300: #5a5a5a;
+        --gray-400: #6a6a6a;
+        --gray-500: #7a7a7a;
+        --gray-600: #8a8a8a;
+        --gray-700: #9a9a9a;
+        --gray-800: #aaaaaa;
+        --gray-900: #bababa;
+    }
+    
+    .control-section {
+        background: linear-gradient(145deg, #2d2d2d 0%, #3a3a3a 100%);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .password-input {
+        background: var(--gray-100);
+        color: var(--gray-800);
+        border-color: var(--gray-300);
+    }
+    
+    .length-input-container {
+        background: var(--gray-100);
+    }
+    
+    .length-input {
+        color: var(--gray-800);
+    }
+    
+    .option-item,
+    .checkbox-item {
+        background: var(--gray-100);
+    }
+    
+    .custom-special-chars {
+        background: var(--gray-100);
+        border-color: var(--gray-300);
+    }
+    
+    .special-char-item {
+        background: var(--gray-50);
+    }
+    
+    .security-level,
+    .crack-time {
+        background: var(--gray-100);
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .container {
+        background: white;
+        color: black;
+    }
+    
+    .header {
+        background: white;
+        color: black;
+    }
+    
+    .control-section {
+        background: white;
+        border: 1px solid black;
+        box-shadow: none;
+    }
+    
+    .generate-btn,
+    .copy-btn {
+        display: none;
+    }
+    
+    .result-section {
+        background: white;
+        border: 1px solid black;
+        box-shadow: none;
+    }
+}
+
+/* 可访问性优化 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+    .control-section {
+        border: 2px solid var(--gray-800);
+    }
+    
+    .option-item,
+    .checkbox-item {
+        border: 2px solid var(--gray-600);
+    }
+    
+    .option-item:hover,
+    .checkbox-item:hover {
+        border-color: var(--primary-color);
+    }
+    
+    .password-input {
+        border: 2px solid var(--gray-800);
+    }
+    
+    .generate-btn,
+    .copy-btn {
+        border: 2px solid var(--white);
+    }
+}
+
+/* 焦点可见性增强 */
+@media (prefers-reduced-motion: no-preference) {
+    .focus-visible {
+        outline: 3px solid var(--primary-color);
+        outline-offset: 2px;
+    }
+}
+
+/* 容器查询支持 (实验性) */
+@supports (container-type: inline-size) {
+    .container {
+        container-type: inline-size;
+    }
+    
+    @container (max-width: 600px) {
+        .start-type-options {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    @container (min-width: 601px) {
+        .start-type-options {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @container (min-width: 900px) {
+        .start-type-options {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+}
+
+/* 网格布局回退 */
+@supports not (display: grid) {
+    .start-type-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+    }
+    
+    .option-item {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .password-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+    }
+    
+    .security-level,
+    .crack-time {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .special-chars-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+    }
+    
+    .special-char-item {
+        flex: 0 0 auto;
+        width: 60px;
+    }
+}
+
+/* 弹性布局回退 */
+@supports not (display: flex) {
+    .password-container {
+        display: block;
+    }
+    
+    .password-input {
+        width: 100%;
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .copy-btn {
+        width: 100%;
+    }
+    
+    .length-input-container {
+        display: block;
+        text-align: center;
+    }
+    
+    .length-input {
+        display: block;
+        margin: 0 auto var(--spacing-sm);
+    }
+}
